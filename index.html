@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Siraj Nish — Full Stack Developer</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <!-- Meta -->
+  <meta name="description" content="Siraj Nish - Full Stack Developer. Projects: MediAssistBot, E-Commerce React App, Hospital Management System, GhostShield, SentryNet.">
+
+  <!-- Inline CSS (copy out to assets/css/style.css if you want) -->
+  <style>
+    :root{
+      --bg1:#0f1724;
+      --bg2:#07203a;
+      --accent:#00f7ff;
+      --accent-2:#9b59ff;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+      --text:#e6f7ff;
+      --muted: rgba(230,247,255,0.75);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      background-size: 300% 300%;
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+    /* Animated gradient */
+    @keyframes bg {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    body{animation:bg 18s ease infinite;}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* Navbar */
+    .header{position:sticky;top:12px;z-index:999;padding:8px 0}
+    .nav-wrap{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .logo{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.2rem;letter-spacing:0.4px}
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-link{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all .18s}
+    .nav-link:hover{color:#fff;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));box-shadow:0 6px 20px rgba(0,0,0,0.4)}
+    .nav-cta{background:transparent;border:1px solid var(--glass-border);padding:6px 10px;border-radius:10px;color:var(--accent);cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:64px 0}
+    .hero-left{max-width:620px}
+    .section-sub{color:var(--muted);margin-bottom:10px;font-weight:600}
+    h1{font-size:2.4rem;margin:0 0 14px;line-height:1.05}
+    p.lead{color:var(--muted);margin-bottom:18px}
+    .hero-list{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:0;list-style:none}
+    .tag{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    .stats{display:flex;gap:16px;margin-top:18px}
+    .stat{background:var(--glass);border:1px solid var(--glass-border);padding:12px;border-radius:12px;min-width:120px;text-align:center}
+    .stat strong{display:block;font-size:1.3rem;color:var(--accent)}
+
+    .hero-right{display:flex;justify-content:center;align-items:center}
+    .profile-card{width:100%;max-width:380px;border-radius:14px;padding:16px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));backdrop-filter:blur(8px);border:1px solid var(--glass-border);box-shadow:0 10px 40px rgba(0,0,0,0.5)}
+    .profile-img{width:100%;height:420px;border-radius:10px;object-fit:cover;display:block}
+    .profile-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+    /* Sections */
+    section{padding:48px 0;border-radius:12px}
+    .section-title{font-size:1.6rem;margin:8px 0 18px;color:var(--accent)}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+
+    /* Project card */
+    .card{background:var(--glass);border:1px solid var(--glass-border);padding:12px;border-radius:12px;overflow:hidden;transition:transform .22s,box-shadow .22s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(0,0,0,0.6),0 0 30px rgba(0,247,255,0.04)}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .card h3{margin:6px 0 8px}
+    .card p{color:var(--muted);margin:0}
+
+    /* Skills */
+    .skill{margin-bottom:12px}
+    .skill .label{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted)}
+    .progress-bg{background:rgba(255,255,255,0.03);height:12px;border-radius:8px;overflow:hidden}
+    .bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width 900ms cubic-bezier(.2,.9,.3,1)}
+
+    /* Timeline */
+    .timeline-list{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+    .timeline-item{background:var(--glass);border:1px solid var(--glass-border);padding:14px;border-radius:10px}
+    .timeline-item h3{margin:0 0 6px}
+
+    /* Services/pricing -> services */
+    .services-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+
+    /* News */
+    .news-list{display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+    .news-card{min-width:260px;flex:0 0 auto}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .contact-form .input-field{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text);margin-bottom:10px}
+    .submit-btn{background:var(--accent);color:#061;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+
+    /* Footer */
+    footer{padding:20px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:2000;opacity:0;pointer-events:none;transition:all .18s}
+    .modal.show{opacity:1;pointer-events:auto}
+    .modal-card{width:90%;max-width:800px;background:#06121a;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .modal img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+    .modal .close{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--accent);cursor:pointer;margin-left:auto;display:inline-block}
+
+    /* Responsive */
+    @media (max-width:980px){ .hero{grid-template-columns:1fr;gap:18px}.hero-right{order:-1}.contact-grid{grid-template-columns:1fr}.profile-img{height:320px} nav{display:none} .nav-toggle{display:inline-flex} }
+    @media (max-width:560px){ h1{font-size:1.6rem} .profile-img{height:260px} .card img{height:140px} .news-card{min-width:220px} }
+
+    /* Small utilities */
+    .muted{color:var(--muted)}
+    .mb-8{margin-bottom:32px}
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#home">Siraj Nish</a>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#portfolio">Portfolio</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#timeline">Timeline</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#news">News</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <button class="nav-cta" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container" aria-label="home">
+      <div class="hero-left">
+        <p class="section-sub">Hi, I'm</p>
+        <h1>Siraj Nish — Full Stack Developer & Cybersecurity Enthusiast</h1>
+        <p class="lead">I build modern web apps, AI-powered assistants and cybersecurity tools. I enjoy creating clean UI/UX and efficient backend systems. Open to internships and full-time roles.</p>
+
+        <ul class="hero-list" aria-hidden="false">
+          <li class="tag">MERN Stack</li>
+          <li class="tag">UI/UX</li>
+          <li class="tag">Python / AI</li>
+          <li class="tag">Cybersecurity</li>
+        </ul>
+
+        <div class="stats" role="list">
+          <div class="stat" role="listitem"><strong>6+</strong><span class="muted">Projects</span></div>
+          <div class="stat" role="listitem"><strong>Final Year</strong><span class="muted">Computer Science</span></div>
+        </div>
+
+        <p class="mb-8 muted">Check my work below — MediAssistBot, E-Commerce React App, Hospital Management System, GhostShield, SentryNet, RedditPersonaBuilder.</p>
+
+        <div style="display:flex;gap:10px">
+          <a class="nav-cta" href="#portfolio">See Projects</a>
+          <a class="nav-cta" href="https://github.com/Sirabi08/Portfolio.git" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-card">
+          <!-- Replace src with your profile image path -->
+          <img class="profile-img" src="https://avatars.githubusercontent.com/u/0?v=4" alt="Siraj Nish profile image">
+
+          <div class="profile-meta">
+            <div>
+              <div style="font-weight:700">Siraj Nish</div>
+              <div class="muted" style="font-size:0.9rem">Final-year CSE • Full Stack</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700;color:var(--accent)">India</div>
+              <div class="muted" style="font-size:0.85rem">Open to opportunities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="container mb-8" aria-label="portfolio">
+      <p class="section-sub">Portfolio</p>
+      <h2 class="section-title">Selected Projects</h2>
+
+      <div class="cards-grid">
+        <!-- Project: MediAssistBot -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x450?text=MediAssistBot" alt="MediAssistBot">
+          <h3>MediAssistBot</h3>
+          <p class="muted">AI-driven medical assistant chatbot. Built with Python (Flask), NLP models and a React-based UI.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="nav-cta" data-project='{"title":"MediAssistBot","img":"https://via.placeholder.com/1200x600?text=MediAssistBot","desc":"AI-driven medical assistant built with Flask, NLP models & React frontend. Features: symptom check, appointment suggestion, medicine info."}'>View</button>
+            <a class="nav-cta" href="https://github.com/yourusername/mediassistbot" target="_blank" rel="noopener">Code</a>
+            <a class="nav-cta" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <!-- Project: E-Commerce React App -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x450?text=E-Commerce+App" alt="E-Commerce App">
+          <h3>E-Commerce React App</h3>
+          <p class="muted">Full-featured e-commerce UI with product filtering, cart, checkout flow. React + Node.js backend.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="nav-cta" data-project='{"title":"E-Commerce App","img":"https://via.placeholder.com/1200x600?text=E-Commerce+App","desc":"React frontend with Node/Express backend, JWT auth, product filters, and payment integration demo."}'>View</button>
+            <a class="nav-cta" href="https://github.com/yourusername/ecommerce-app" target="_blank" rel="noopener">Code</a>
+            <a class="nav-cta" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <!-- Project: Hospital Management System -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x450?text=Hospital+Management" alt="Hospital Management">
+          <h3>Hospital Management System</h3>
+          <p class="muted">A system for managing patients, appointments and staff. PHP + MySQL backend with an admin dashboard.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="nav-cta" data-project='{"title":"Hospital Management","img":"https://via.placeholder.com/1200x600?text=Hospital+Management","desc":"PHP & MySQL-based hospital management with admin & staff dashboards, appointment scheduling and reports."}'>View</button>
+            <a class="nav-cta" href="https://github.com/yourusername/hospital-management" target="_blank" rel="noopener">Code</a>
+            <a class="nav-cta" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <!-- Project: GhostShield (Honeypot) -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x450?text=GhostShield" alt="GhostShield">
+          <h3>GhostShield</h3>
+          <p class="muted">AI-based deception & honeypot system for network defense. Node/Python hybrid, dockerized deployment.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="nav-cta" data-project='{"title":"GhostShield","img":"https://via.placeholder.com/1200x600?text=GhostShield","desc":"AI-powered honeypot system with real-time alerts, adaptive traps and secure admin dashboard."}'>View</button>
+            <a class="nav-cta" href="https://github.com/yourusername/ghostshield" target="_blank" rel="noopener">Code</a>
+            <a class="nav-cta" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <!-- Project: SentryNet -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x450?text=SentryNet" alt="SentryNet">
+          <h3>SentryNet</h3>
+          <p class="muted">Real-time network threat detection & visualization using Scapy, Flask, and React visualizer.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="nav-cta" data-project='{"title":"SentryNet","img":"https://via.placeholder.com/1200x600?text=SentryNet","desc":"Scapy-based packet capture & ML detection with Flask backend and React visual dashboard."}'>View</button>
+            <a class="nav-cta" href="https://github.com/yourusername/sentrynet" target="_blank" rel="noopener">Code</a>
+            <a class="nav-cta" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <!-- Project: RedditPersonaBuilder -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x450?text=RedditPersonaBuilder" alt="RedditPersonaBuilder">
+          <h3>RedditPersonaBuilder</h3>
+          <p class="muted">Persona generation from Reddit data with LLM integration (demonstration frontend + persona export).</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="nav-cta" data-project='{"title":"RedditPersonaBuilder","img":"https://via.placeholder.com/1200x600?text=RedditPersonaBuilder","desc":"Reddit persona analysis with scraping + LLM-driven synthesis. Frontend demo with downloadable reports."}'>View</button>
+            <a class="nav-cta" href="https://github.com/yourusername/reddit-persona-builder" target="_blank" rel="noopener">Code</a>
+            <a class="nav-cta" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container mb-8" aria-label="skills">
+      <p class="section-sub">Skills</p>
+      <h2 class="section-title">Programming & Tools</h2>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+        <div>
+          <div class="skill">
+            <div class="label"><span>HTML & CSS</span><span class="muted">95%</span></div>
+            <div class="progress-bg"><div class="bar" data-width="95%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>JavaScript</span><span class="muted">85%</span></div>
+            <div class="progress-bg"><div class="bar" data-width="85%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>React / MERN</span><span class="muted">90%</span></div>
+            <div class="progress-bg"><div class="bar" data-width="90%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>Python (AI)</span><span class="muted">80%</span></div>
+            <div class="progress-bg"><div class="bar" data-width="80%"></div></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>Cybersecurity Tools</span><span class="muted">75%</span></div>
+            <div class="progress-bg"><div class="bar" data-width="75%"></div></div>
+          </div>
+        </div>
+
+        <div class="skills-banner card glassy" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <h3 style="color:var(--accent)">What I do</h3>
+          <p class="muted" style="text-align:center">Build full-stack apps, design polished UIs, integrate ML models, and secure systems using practical hardening & deception techniques.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="container mb-8" aria-label="timeline">
+      <p class="section-sub">Timeline</p>
+      <h2 class="section-title">Professional Timeline</h2>
+
+      <ul class="timeline-list">
+        <li class="timeline-item">
+          <h3 class="item-period">2024 - 2025</h3>
+          <p class="item-title">Final Year — B.E. Computer Science</p>
+          <p class="item-address muted">Project work: MediAssistBot, SentryNet, GhostShield</p>
+        </li>
+
+        <li class="timeline-item">
+          <h3 class="item-period">2023</h3>
+          <p class="item-title">Shortlisted — Flipkart GRiD 7.0 (Coding Round)</p>
+          <p class="item-address muted">Competitive programming & interview prep</p>
+        </li>
+
+        <li class="timeline-item">
+          <h3 class="item-period">2022 - 2023</h3>
+          <p class="item-title">Intern/Project Work</p>
+          <p class="item-address muted">Worked on full-stack apps, UI/UX & AI prototypes</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="container mb-8" aria-label="services">
+      <p class="section-sub">Services</p>
+      <h2 class="section-title">What I Offer</h2>
+
+      <div class="services-list">
+        <div class="service">
+          <h4>Web Development</h4>
+          <p class="muted">MERN stack apps, responsive design, REST APIs, auth & deployments.</p>
+        </div>
+        <div class="service">
+          <h4>AI Prototypes</h4>
+          <p class="muted">NLP assistants, classification models, LLM integrations for prototypes.</p>
+        </div>
+        <div class="service">
+          <h4>Cybersecurity</h4>
+          <p class="muted">Honeypot systems, network monitoring, defensive tooling and alerts.</p>
+        </div>
+        <div class="service">
+          <h4>UI/UX Design</h4>
+          <p class="muted">Pixel-perfect designs, animations, and front-end polish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- News / Blog -->
+    <section id="news" class="container mb-8" aria-label="news">
+      <p class="section-sub">News</p>
+      <h2 class="section-title">Latest</h2>
+
+      <div class="news-list">
+        <article class="card news-card">
+          <img src="https://via.placeholder.com/600x360?text=Blog+1" alt="blog1">
+          <div style="padding:8px">
+            <time class="muted" datetime="2024-09-10">Sep 10, 2024</time>
+            <h4>Shortlisted for Flipkart GRiD</h4>
+            <p class="muted">Cleared initial coding rounds for Flipkart GRiD 7.0.</p>
+          </div>
+        </article>
+
+        <article class="card news-card">
+          <img src="https://via.placeholder.com/600x360?text=Blog+2" alt="blog2">
+          <div style="padding:8px">
+            <time class="muted" datetime="2024-06-20">Jun 20, 2024</time>
+            <h4>Released SentryNet Demo</h4>
+            <p class="muted">Demoed a live network visualization and threat detection prototype.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container mb-8" aria-label="contact">
+      <p class="section-sub">Contact</p>
+      <h2 class="section-title">Get In Touch</h2>
+
+      <div class="contact-grid">
+        <div>
+          <p class="section-text muted">Prefer email? Send me a message and I'll respond within a few business days. Or reach out on GitHub/LinkedIn.</p>
+
+          <ul class="contact-list" style="list-style:none;padding:0">
+            <li class="contact-item muted"><ion-icon name="location-outline"></ion-icon> India</li>
+            <li class="contact-item muted"><ion-icon name="mail-outline"></ion-icon> <a href="mailto:siraj@example.com" style="color:var(--accent)">siraj@example.com</a></li>
+            <li class="contact-item muted"><ion-icon name="logo-github"></ion-icon> <a href="https://github.com/Sirabi08" target="_blank" style="color:var(--accent)">github.com/Sirabi08</a></li>
+            <li class="contact-item muted"><ion-icon name="logo-linkedin"></ion-icon> <a href="#" target="_blank" style="color:var(--accent)">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/yourFormId" method="POST">
+          <input name="name" class="input-field" placeholder="Name" required>
+          <input name="email" class="input-field" type="email" placeholder="Email" required>
+          <textarea name="message" class="input-field" placeholder="Message" rows="6" required></textarea>
+          <button class="submit-btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Siraj Nish — Built with HTML, CSS & JS • <a href="https://github.com/Sirabi08" target="_blank" style="color:var(--accent)">GitHub</a></p>
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div id="projectModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div style="display:flex;gap:8px;align-items:center">
+        <h3 id="modalTitle" style="margin:0"></h3>
+        <button class="close" id="modalClose">Close</button>
+      </div>
+      <img id="modalImg" src="" alt="">
+      <p id="modalDesc" style="margin-top:12px;color:var(--muted)"></p>
+    </div>
+  </div>
+
+  <!-- Inline JS (move to assets/js/script.js if you prefer) -->
+  <script>
+    // Basic interactive behavior: theme, progress animation, project modal, dynamic year
+    (function(){
+      // theme toggle
+      const themeBtn = document.getElementById('themeToggle');
+      function updateThemeFromStorage(){
+        if(localStorage.getItem('site-theme') === 'light'){
+          document.body.style.filter = 'brightness(1.05)';
+          themeBtn.textContent = '🌞';
+        } else {
+          document.body.style.filter = '';
+          themeBtn.textContent = '🌙';
+        }
+      }
+      themeBtn.addEventListener('click', ()=>{
+        const curr = localStorage.getItem('site-theme') === 'light' ? 'dark' : 'light';
+        localStorage.setItem('site-theme', curr);
+        updateThemeFromStorage();
+      });
+      updateThemeFromStorage();
+
+      // animate skill bars on scroll into view
+      const bars = document.querySelectorAll('.bar');
+      function animateBars(){
+        bars.forEach(b=>{
+          const w = b.dataset.width || '0%';
+          b.style.width = w;
+        });
+      }
+      // small intersection observer
+      const obs = new IntersectionObserver(entries=>{
+        entries.forEach(ent=>{
+          if(ent.isIntersecting){
+            animateBars();
+            obs.disconnect();
+          }
+        });
+      }, {threshold:0.25});
+      const skillsSection = document.getElementById('skills');
+      if(skillsSection) obs.observe(skillsSection);
+
+      // project modal
+      const modal = document.getElementById('projectModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalImg = document.getElementById('modalImg');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalClose = document.getElementById('modalClose');
+
+      document.querySelectorAll('[data-project]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const data = JSON.parse(btn.getAttribute('data-project'));
+          modalTitle.textContent = data.title;
+          modalImg.src = data.img;
+          modalDesc.textContent = data.desc;
+          modal.classList.add('show');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+      modalClose.addEventListener('click', ()=>{ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); });
+      modal.addEventListener('click', (e)=>{ if(e.target === modal){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); } });
+
+      // update year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // smooth nav highlight
+      const navLinks = document.querySelectorAll('.nav-link');
+      function setActive(){
+        const fromTop = window.scrollY + 120;
+        navLinks.forEach(link=>{
+          const section = document.querySelector(link.getAttribute('href'));
+          if(!section) return;
+          if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+            link.classList.add('active');
+            link.style.color = '#fff';
+          } else {
+            link.classList.remove('active');
+            link.style.color = '';
+          }
+        });
+      }
+      window.addEventListener('scroll', setActive);
+      setActive();
+
+      // contact form: simple success UX (Formspree will handle actual sending)
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', (e)=>{
+        // let normal form submit proceed to Formspree; here we show immediate feedback
+        setTimeout(()=>alert('Thanks! Your message will be sent.'), 200);
+      });
+
+    })();
+  </script>
+</body>
+</html>
