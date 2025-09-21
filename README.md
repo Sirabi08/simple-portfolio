@@ -21,11 +21,11 @@
 
 ### Demo Screenshots
 
-![React-portfolio Desktop Demo](./readme-images/desktop1.png "Desktop Demo")
-![React-portfolio Desktop Demo](./readme-images/desktop2.png "Desktop Demo")
-![React-portfolio Desktop Demo](./readme-images/desktop3.png "Desktop Demo")
-![React-portfolio Desktop Demo](./readme-images/desktop4.png "Desktop Demo")
-![React-portfolio Desktop Demo](./readme-images/desktop5.png "Desktop Demo")
+![portfolio Desktop Demo](./readme-images/desktop1.png "Desktop Demo")
+![portfolio Desktop Demo](./readme-images/desktop2.png "Desktop Demo")
+![portfolio Desktop Demo](./readme-images/desktop3.png "Desktop Demo")
+![portfolio Desktop Demo](./readme-images/desktop4.png "Desktop Demo")
+![portfolio Desktop Demo](./readme-images/desktop5.png "Desktop Demo")
 ### Prerequisites
 
 Before you begin, ensure you have met the following requirements:
