@@ -13,7 +13,7 @@
 
   This is a fully responsive personal portfolio website, <br />Built using **HTML** and styled with **CSS**.
 
-  <a href="https://Sirabi08.github.io/Portfolio/"><strong>➥ Live Demo</strong></a>
+  <a href=" https://sirabi08.github.io/simple-portfolio/"><strong>➥ Live Demo</strong></a>
 
 </div>
 
